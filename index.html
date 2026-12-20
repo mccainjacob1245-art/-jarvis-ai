@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>JARVIS — Personal AI</title>
+<style>
+:root{--bg:#050b18;--panel:#0a1730;--cyan:#37caff;--cyan2:#087fc4;--text:#e8f7ff;--muted:#8aa9c4}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#0d2b4a 0%,#071326 42%,#030711 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+main{max-width:520px;margin:auto;min-height:100svh;padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;letter-spacing:.22em;font-weight:700;color:#c9efff}
+.status{font-size:10px;color:#55e2ff;letter-spacing:.16em}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#39e5a8;box-shadow:0 0 10px #39e5a8;margin-right:7px}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:390px}
+.orb-wrap{width:min(76vw,310px);aspect-ratio:1;position:relative;display:grid;place-items:center;margin:12px auto 26px}
+.ring{position:absolute;border:1px solid rgba(55,202,255,.48);border-radius:50%;inset:3%;box-shadow:0 0 25px #087fc455,inset 0 0 25px #087fc433}
+.ring.r2{inset:13%;border-style:dashed;animation:spin 22s linear infinite}.ring.r3{inset:23%;border-color:#37caff88;animation:spin 14s linear infinite reverse}
+.orb{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9fbff 0%,#55d7ff 12%,#087fc4 42%,#06234c 72%,#020916 100%);box-shadow:0 0 25px #39caff,0 0 75px #087fc4aa, inset -12px -14px 30px #020817;animation:pulse 3s ease-in-out infinite}
+.tick{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 7deg,#37caff88 7.3deg 7.7deg,transparent 8deg 15deg);mask:radial-gradient(circle,transparent 67%,#000 68% 69%,transparent 70%)}
+h1{font-size:29px;letter-spacing:.3em;margin:0 0 8px;text-shadow:0 0 18px #37caff66} .sub{color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+#response{width:100%;min-height:56px;text-align:center;color:#d9f5ff;line-height:1.45;font-size:15px;margin-top:24px}
+.wave{height:26px;display:flex;gap:4px;align-items:center;justify-content:center;margin-top:12px}.wave i{width:3px;height:8px;background:var(--cyan);border-radius:5px;opacity:.8}
+.wave.active i{animation:wave .7s ease-in-out infinite alternate}.wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}
+.controls{display:flex;justify-content:center;align-items:center;gap:20px;margin:18px 0}
+.mic{width:82px;height:82px;border-radius:50%;border:1px solid #7be1ff;background:radial-gradient(circle at 35% 25%,#1b8ec4,#06315a 70%);color:white;box-shadow:0 0 25px #0aa9ed99,inset 0 0 18px #6de2ff55;font-size:28px}
+.mic:active{transform:scale(.96)}.small{background:#0a1b32;color:#bceeff;border:1px solid #1a5277;border-radius:50%;width:46px;height:46px;font-size:17px}
+.panel{background:#08162bce;border:1px solid #174267;border-radius:18px;padding:14px;margin-top:10px;box-shadow:0 10px 35px #0005}
+form{display:flex;gap:8px}input{min-width:0;flex:1;background:#030b18;border:1px solid #1c4c70;border-radius:12px;padding:13px;color:white;font-size:15px;outline:none}button{cursor:pointer}form button{border:0;border-radius:12px;background:#087fc4;color:white;padding:0 16px;font-weight:700}
+.hint{text-align:center;color:#7896b0;font-size:11px;margin:12px 0 0;line-height:1.4}
+#log{max-height:140px;overflow:auto;font-size:13px;color:#a9c7df;line-height:1.5}.msg{margin:7px 0}.msg b{color:#52d5ff}
+footer{text-align:center;color:#52718d;font-size:10px;letter-spacing:.12em;margin-top:18px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.2)}}@keyframes wave{to{height:23px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>JARVIS</span><span class="status"><i class="dot"></i>SYSTEM ONLINE</span></header>
+<section class="hero">
+ <div class="orb-wrap" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="tick"></div><div class="orb"></div></div>
+ <h1>J.A.R.V.I.S.</h1><div class="sub">Personal intelligence interface</div>
+ <div id="response" aria-live="polite">Good day. I'm ready when you are.</div>
+ <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="controls">
+  <button class="small" id="clear" aria-label="Clear conversation">↺</button>
+  <button class="mic" id="mic" aria-label="Start voice input">🎙</button>
+  <button class="small" id="speak" aria-label="Speak last response">🔊</button>
+ </div>
+ <div class="sub" id="micstate">Tap microphone to speak</div>
+</section>
+<section class="panel">
+ <form id="chat"><input id="prompt" autocomplete="off" placeholder="Ask JARVIS something…" aria-label="Message JARVIS"><button>Send</button></form>
+ <p class="hint">Voice output uses your iPhone's available voices. For AI answers, connect a private backend endpoint in app.js.</p>
+</section>
+<section class="panel"><div id="log"><div class="msg"><b>JARVIS:</b> Interface initialized. Awaiting your command.</div></div></section>
+<footer>SECURE PERSONAL ASSISTANT • BLUE HUD EDITION</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
